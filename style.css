@@ -1,3 +1,33 @@
+/* =========================================
+   CORES DA INSPIRAÇÃO (Claro e Escuro)
+   ========================================= */
+:root {
+    --bg: #fff4ea;
+    --surface: #ffe2cf;
+    --card: #fffaf5;
+    --text: #3d2519;
+    --text2: #8a6552;
+    --line: rgba(156, 90, 70, 0.22);
+    --brown: #9c5a46;
+    --gold: #e8a982;
+    --cocoa: #150e0b;
+    --ivory: #fbf3ec;
+    --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    --sans: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --gx: max(24px, calc((100% - 1240px) / 2));
+}
+
+html.dark {
+    --bg: #17100d;
+    --surface: #1f1612;
+    --card: #251b16;
+    --text: #f3e6dc;
+    --text2: #b9a396;
+    --line: rgba(243, 230, 220, 0.16);
+    --brown: #c99a88;
+    color-scheme: dark;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -5,217 +35,294 @@
     font-family: Arial, Helvetica, sans-serif;
 }
 
-body {
-    min-height: 100vh;
-    background: linear-gradient(135deg, #fff7fa 0%, #ffeef4 100%); /* Rosa bem pastel */
-    color: #070707;
-    flex-direction: column;
-    display: flex;
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 96px;
 }
 
-.Menu {
-    margin: 0;
-    max-width: 100%;
-    width: 100%;
-    justify-content: space-between;
-    align-items: center;
+body {
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    flex-direction: column;
     display: flex;
-    padding: 18px 40px; /* O 18px controla o espaço em cima e embaixo */
-    background-color: rgba(255, 245, 249, 0.88);
+    transition: background 0.3s, color 0.3s;
+}
+
+/* =========================================
+   MENU SUPERIOR (MESMO TAMANHO DA INSPIRAÇÃO)
+   ========================================= */
+.Menu {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    width: 100%;
+    min-height: 88px;
+    padding: 0 var(--gx);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
 }
 
 .logo {
-    flex: 1;
     display: flex;
-    justify-content: flex-start;
     align-items: center;
 }
 
 .cupcake {
-    height: 70px;
+    height: 76px;
     width: auto;
     object-fit: contain;
     display: block;
 }
 
 .nav {
-    flex: 2; /* Ocupa o dobro de espaço para caber todos os links confortavelmente */
     display: flex;
-    justify-content: center; /* Centraliza o texto no meio da pílula */
     align-items: center;
-    gap: 20px;
+    gap: 34px;
+    font-size: 14px;
+    font-weight: 500;
 }
 
-.nav a {
+.nav a:not(.botao2) {
+    position: relative;
+    padding: 4px 0;
     text-decoration: none;
-    color: #331E17;
-    font-weight: 600;
+    color: var(--text);
     transition: color 0.3s;
 }
 
-.nav a:hover {
-    color: #cb787f;
+.nav a:not(.botao2)::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    height: 1px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s ease;
+}
+
+.nav a:not(.botao2):hover::after,
+.nav a.atual::after {
+    transform: scaleX(1);
+}
+
+.nav a:not(.botao2):hover {
+    color: var(--brown);
+}
+
+.nav-cta {
+    display: none;
 }
 
 .pedido {
-    flex: 1; /* Ocupa 1 parte do espaço (equilibra com a logo) */
     display: flex;
-    justify-content: flex-end; /* Empurra o botão e o ícone para o canto direito */
     align-items: center;
-    gap: 15px;
+    gap: 18px;
 }
 
-/*#C98B8D;*/
+a.botao2,
 .botao2 {
-    background-color: #402828;
-    color: white;
-    padding: 12px 25px; /* O botão também precisa encolher para ficar proporcional */
-    border-radius: 50px;
-    border: none;
-    margin: 0;
-    align-self: center;
-    cursor: pointer;
-    display: flex;
+    display: inline-flex;
     align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 28px;
+    font-size: 12.5px;
+    line-height: 1;
+    font-weight: 200;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
     white-space: nowrap;
-    transition: background-color 0.3s ease;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-    font-size: 1rem; /* Fonte levemente menor */
+    text-decoration: none;
+    background-color: var(--brown);
+    color: #fff;
+    border: 1px solid var(--brown);
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    border-radius: 10px;
 }
 
 .botao2:hover {
-    background-color: #d28a9a;
-    color: white;
+    background-color: transparent;
+    color: var(--brown);
 }
 
+html.dark .botao2 {
+    color: #17100d;
+}
+
+html.dark .botao2:hover {
+    background-color: transparent;
+    color: var(--brown);
+}
+
+.hamburger {
+    display: none;
+    background: none;
+    border: 0;
+    font-size: 28px;
+    line-height: 1;
+    color: var(--text);
+    cursor: pointer;
+}
+
+/* =========================================
+   TOGGLE DE TEMA (SOL / LUA)
+   ========================================= */
+.toggle-tema {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background-color: transparent;
+    padding: 0;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.toggle-tema i {
+    grid-area: 1 / 1;
+    font-size: 20px;
+    transition: transform 0.5s, opacity 0.5s;
+}
+
+.toggle-tema .icone-sol {
+    color: var(--text);
+    opacity: 1;
+    transform: rotate(0deg);
+}
+
+.toggle-tema .icone-lua {
+    color: var(--text);
+    opacity: 0;
+    transform: rotate(-90deg);
+    pointer-events: none;
+}
+
+html.dark .toggle-tema .icone-sol {
+    opacity: 0;
+    transform: rotate(90deg);
+    pointer-events: none;
+}
+
+html.dark .toggle-tema .icone-lua {
+    opacity: 1;
+    transform: rotate(0deg);
+}
+
+.logo-escura {
+    display: none;
+}
+
+html.dark .logo-clara {
+    display: none;
+}
+
+html.dark .logo-escura {
+    display: block;
+}
+
+/* =========================================
+   MAIN E TIPOGRAFIA GERAL
+   ========================================= */
 main {
-/* Gradiente com transição mais natural e elegante */
-    background: linear-gradient(135deg, #fff7fa 0%, #ffecf2 50%, #fff7fa 100%);
+    background: var(--bg);
     padding: 30px 60px 80px;
-    min-height: 90vh;          /* ocupa quase a tela toda, mas sem sobrar vazio */
-    display: flex;
-    align-items: center;       /* centraliza o conteúdo verticalmente no espaço disponível */
-}
-
-.conteudo-principal {
+    min-height: 90vh;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 50px;
-    max-width: 1300px;
-    margin: 0 auto;
-    width: 100%;
-}
-
-.texto-principal {
-    flex: 1.1;              /* um pouco mais de espaço pro texto */
-    text-align: left;
-}
-
-.imagem-principal {
-    flex: 1;
-    display: flex;
-    justify-content: center;
-}
-
-.imagem-principal img {
-    width: 76%;
-    max-width: 560px;     
-    border-radius: 20px;
-    display: block;
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
-}
-
-h5 {
-    text-align: left;
-    margin-bottom: 15px;
-    color: #AF7269;
-    font-size: 1.2rem;
-    letter-spacing: 1px;
 }
 
 h2 {
-    font-size: 50px;      /* bem maior */
+    font-size: 50px;
     margin-bottom: 20px;
-    color: #2f1b15;
+    color: var(--text);
     text-align: left;
     line-height: 1.15;
 }
 
 h2 span {
-    color: #843518;
+    color: var(--gold);
     font-family: "Playfair Display", serif;
     font-style: italic;
 }
 
 p {
-    color: #1A1A1A;
+    color: var(--text2);
     text-align: left;
-    font-size: 20px;      /* maior */
+    font-size: 20px;
     line-height: 30px;
     max-width: 480px;
 }
 
-/*botões do main*/
-.botoes {
-    display: flex;
-    gap: 20px;
-    justify-content: flex-start;
-    margin-top: 20px;
-}
-
-.botoes button{
-    background-color: #a73c45;
-    color: white;
-    padding: 15px 30px;
-    border-radius: 25px;
-    border: none;
-    margin: 0;
-    align-self: center;
-    font-size: 1.1rem;
-}
-
-.botao3 {
+.botao-link {
     display: inline-flex;
     align-items: center;
     gap: 8px;
+    background-color: var(--gold);
+    border: 1px solid var(--gold);
+    color: var(--cocoa);
+    padding: 15px 30px;
+    border-radius: 25px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.3s;
 }
 
-/*Vantagens de escolher Gabi bolos*/
+.botao-link:hover {
+    background-color: transparent;
+    color: var(--gold);
+}
+
+/* =========================================
+   VANTAGENS DE ESCOLHER A GABI BOLOS
+   ========================================= */
 .titulo-secao {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 15px;
+    margin-top: 60px;
     margin-bottom: 20px;
 }
 
 .linha {
-    width: 100px;
-    height: 2px;
-    background-color: #B85f66;
+    width: 80px;
+    height: 1.5px;
+    background-color: var(--gold);
     border-radius: 10px;
 }
 
-.bi-heart-fill{ /* icone do coracao*/
-    color: #96314a;
+.bi-heart-fill {
+    color: var(--brown);
     font-size: 16px;
 }
 
 .diferencial {
     font-size: 44px;
     text-align: center;
-    margin-bottom: 0px;
-    color: #2a1710;
+    margin-bottom: 8px;
+    color: var(--text);
 }
 
 .qualidade {
     text-align: center;
     margin: 0 auto 40px;
-    color: #1A1A1A;
+    color: var(--text2);
 }
 
-/*Containers*/
 .cards-container {
     display: flex;
     justify-content: center;
@@ -227,53 +334,60 @@ p {
 }
 
 .producao {
-    background-color:#ffeef4;
+    background-color: var(--card);
+    border: 1px solid var(--line);
     border-radius: 15px;
     padding: 30px;
     text-align: left;
     flex: 1;
     min-width: 280px;
     max-width: 380px;
-    border: none;
     display: flex;
-    flex-direction: row;  /* Alterado de column para row */
-    align-items: center; /* Mantém o ícone alinhado ao topo. Se quiser centralizado, use 'center' */
+    flex-direction: row;
+    align-items: center;
     gap: 15px;
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2); /* Adicione esta linha! Coloquei 0.08 para garantir que ela apareça bem no fundo creme */
+    box-shadow: 0 12px 30px -18px rgba(60, 30, 20, 0.35);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.producao:hover {
+    transform: translateY(-4px);
 }
 
 .producao h3 {
-    color: #2a1710;
-    margin-bottom: 0px;
+    color: var(--text);
+    margin-bottom: 6px;
     font-size: 19px;
-    justify-content: center;
 }
 
 .producao p {
-    color: #1A1A1A;
+    color: var(--text2);
     font-size: 16px;
     line-height: 24px;
     max-width: 100%;
-    justify-content: center;
 }
 
 .producao .icone {
     width: 70px;
     height: 70px;
     border-radius: 50%;
-    background-color: #ffdbe6;
+    background-color: var(--surface);
+    border: 1px solid var(--line);
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-bottom: 15px;
     overflow: hidden;
     flex-shrink: 0;
 }
 
 .producao .icone img {
-    width: 65%;
-    height: 65%;
+    width: 60%;
+    height: 60%;
     object-fit: contain;
+}
+
+html.dark .producao .icone img {
+    filter: invert(1);
 }
 
 .producao .texto {
@@ -283,13 +397,17 @@ p {
     min-width: 0;
 }
 
+/* =========================================
+   FAIXA DE ENTREGA
+   ========================================= */
 .entrega-container {
-    background-color: #ffe6ee;
-    border-radius: 10px; 
-    padding: 15px 30px; 
+    background-color: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px 30px;
     max-width: 1200px;
-    width: 100%;
-    margin: 40px auto 20px;
+    width: calc(100% - 40px);
+    margin: 40px auto 50px;
     display: flex;
     justify-content: center;
 }
@@ -297,126 +415,43 @@ p {
 .entrega-texto {
     display: flex;
     align-items: center;
-    gap: 15px; /* É aqui que você controla o espaço exato entre o caminhãozinho e o texto */
+    gap: 15px;
 }
 
 .entrega {
-    color: #b80d38;
+    color: var(--text);
     font-size: 15px;
     margin: 0;
-    max-width: none; 
-}
-
-.entrega-texto i.bi-truck {
-    color: #96314a;
-    font-size: 24px; /* Aumentei um pouco para proporcionalidade, ajuste como preferir */
+    max-width: none;
 }
 
 .divisor {
-    margin: 0 10px; /* Ajuste o valor para afastar ou aproximar o texto */
+    margin: 0 10px;
+    color: var(--brown);
 }
 
-.entrega-texto i {
-    color: #96314a;
-    font-size: 24px; /* Ajuste o tamanho se precisar */
+.entrega-texto i,
+.entrega-texto i.bi-truck {
+    color: var(--brown);
+    font-size: 24px;
 }
 
 .entrega-texto a {
     text-decoration: none;
-    display: flex; /* Mantém o alinhamento centralizado se o ícone bugar */
-}
-
-/* Transforma o botão num Grid para empilhar os ícones na mesma célula */
-.toggle-tema {
-    background-color: transparent;
-    border: none;
-    padding: 0;
-    display: grid; /* Mudança vital aqui */
-    place-items: center; /* Centraliza tudo no mesmo eixo */
-    cursor: pointer;
-    overflow: hidden; /* Evita que a rotação vaze o tamanho do botão */
-}
-
-.toggle-tema i {
-    grid-column: 1;
-    grid-row: 1;
-    font-size: 1.5rem;
-    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.5s ease;
-}
-
-/* ESTADO CLARO (Padrão) */
-.toggle-tema .icone-sol {
-    color: #331E17;
-    opacity: 1;
-    transform: rotate(0deg);
-}
-
-.toggle-tema .icone-lua {
-    color: #e6dcd8; 
-    opacity: 0;
-    transform: rotate(-90deg); /* Lua fica deitada e invisível aguardando */
-    pointer-events: none;
-}
-
-/* ESTADO ESCURO (Quando html tem a classe .dark) */
-html.dark .toggle-tema .icone-sol {
-    opacity: 0;
-    transform: rotate(90deg); /* Sol gira para baixo e some */
-    pointer-events: none;
-}
-
-html.dark .toggle-tema .icone-lua {
-    opacity: 1;
-    transform: rotate(0deg); /* Lua gira para a posição normal e aparece */
+    display: flex;
 }
 
 /* =========================================
-   TEMA ESCURO (Sobrescritas)
+   GALERIA DE BOLOS
    ========================================= */
-html.dark body { background: linear-gradient(135deg, #150b0d 0%, #291d20 50%, #43373a 100%); color: #e6dcd8; }
-html.dark .Menu {
-    background-color: rgba(41, 29, 32, 0.85);box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
-}
-html.dark nav {color: rgb(186, 173, 173);}
-html.dark main { background: linear-gradient(135deg, hsl(345, 27%, 6%) 10%, #291d20 50%, #43373a 100%);}
-html.dark .texto-principal span {color:#bd694b}
-html.dark h2, html.dark .diferencial, html.dark .producao h3 { color: #f0e6e2; }
-html.dark .texto-principal p{color:rgb(186, 173, 173);}
-html.dark .qualidade{color:rgb(186, 173, 173);}
-html.dark .producao { background-color: #2a1b1e; border-color: #3d282c; }
-html.dark .entrega-container { background-color: #2a1b1e;}
-html.dark .texto p {color:rgb(186, 173, 173);}
-html.dark .entrega {color:#e993a0;}
-html.dark .entrega-texto i.bi-truck {color:#e993a0;}
-html.dark .entrega-texto i{color:#e993a0;}
-html.dark .nav a {color: rgb(186, 173, 173); }
-html.dark .nav :hover {color: #cb787f;}
-
-.toggle-tema .icone-sol {
-    color:#331E17;
-}
-/* Estado Padrão (Claro) */
-.logo-escura { 
-    display: none; 
-}
-
-/* Estado Escuro */
-html.dark .logo-clara { 
-    display: none; 
-}
-html.dark .logo-escura { 
-    display: block; 
-}
-
-/* GALERIA DE BOLOS PADRONIZADA */
 .galeria-bolos {
     display: flex;
-    flex-direction: row; 
-    flex-wrap: wrap; /* Permite quebrar linha no celular */
+    flex-direction: row;
+    flex-wrap: wrap;
     justify-content: center;
     align-items: flex-start;
     gap: 30px;
-    max-width: 1400px;  
+    max-width: 1400px;
     margin: 30px auto;
 }
 
@@ -427,18 +462,20 @@ html.dark .logo-escura {
 }
 
 .imagem-bolo {
-    width: 360px; /* Largura padrão para desktop */
-    aspect-ratio: 1 / 1; /* Força o quadrado perfeito */
-    object-fit: cover; /* Corta a sobra e não distorce a foto */
+    width: 360px;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
     border-radius: 40px;
-    box-shadow: 0 10px 15px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 10px 20px rgba(61, 37, 25, 0.15);
 }
 
-/*Tabela de precos*/
+/* =========================================
+   TABELA DE PREÇOS (CARDÁPIO)
+   ========================================= */
 #tamanhos {
     display: flex;
-    flex-direction: column; /* empilha: título primeiro, depois os cards */
-    align-items: center;    /* centraliza tudo horizontalmente */
+    flex-direction: column;
+    align-items: center;
     max-width: 1400px;
     margin: 10px auto 60px;
     padding: 0 20px;
@@ -446,794 +483,102 @@ html.dark .logo-escura {
 
 .tabelas-linha {
     display: flex;
-    flex-direction: row;      /* os cards ficam um do lado do outro */
-    flex-wrap: nowrap;        /* nowrap = proibido quebrar linha, garante lado a lado */
-    align-items: stretch;     /* estica todos os cards pra terem a MESMA altura */
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: stretch;
     justify-content: center;
-    gap: 30px;                /* espaço entre um card e outro */
+    gap: 30px;
     width: 100%;
     max-width: 1200px;
     margin-top: 40px;
 }
 
 .cardapio-card {
-  
-    position: relative;  
-    flex: 1 1 0;         
-    min-width: 0;        
-    background-color: #fff2f6;
-    border-radius: 48px;
-    padding: 22px 22px 30px; 
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2); 
-    border: none;
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    background-color: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 36px;
+    padding: 22px 22px 30px;
+    box-shadow: 0 12px 30px -18px rgba(60, 30, 20, 0.35);
 }
 
 .cardapio-header {
-    background-color: #ffe6ee; /* Cor do banner para unificar */
+    background-color: var(--surface);
     padding: 25px 20px;
     margin-bottom: 25px;
-    text-align: center; /* Centraliza o título */
-    border-radius: 20px; /* Remove a "bolha" interna */
+    text-align: center;
+    border-radius: 20px;
 }
 
 .cardapio-header h3 {
-    color: #2f1b15;
+    color: var(--text);
     font-size: 24px;
     line-height: 30px;
-    text-align: center; /* <-- O vilão da história está aqui */
+    text-align: center;
     margin: 0;
     font-weight: 600;
 }
 
 .cardapio-lista {
-    list-style: none;       /* remove a bolinha padrão de lista */
+    list-style: none;
     display: flex;
     flex-direction: column;
-    gap: 16px;             
-    padding: 0 30px;
-    font-size: 28px;
+    gap: 12px;
+    padding: 0 24px;
 }
 
 .cardapio-lista li {
-    position: relative;
-    padding-left: 0px; /* Garante o respiro entre o marcador e o texto */
     font-size: 16px;
-    color: #1A1A1A;
-    line-height: 40px; /* Melhora a legibilidade vertical */
-    border-bottom: 1px solid rgba(0, 0, 0, 0.09); /* Linha divisória fantasma, quase invisível */
+    color: var(--text2);
+    line-height: 38px;
+    border-bottom: 1px dashed var(--line);
 }
 
-/*Cardápio dos preços*/
+.cardapio-lista li:last-child {
+    border-bottom: none;
+}
+
 .cardapio-precos {
     display: flex;
     flex-direction: column;
-    padding: 0 8px;
-    padding: 0 30px;
+    padding: 0 24px;
 }
 
 .linha-preco {
     display: flex;
     align-items: center;
-    justify-content: space-between; /* Adicione esta linha para empurrar o preço pra direita */
+    justify-content: space-between;
     padding: 16px 0;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.09); /* Mantemos apenas a linha deitada para guiar o olho */
+    border-bottom: 1px dashed var(--line);
 }
 
 .linha-preco:last-child {
     border-bottom: none;
 }
 
-/* Adicione a classe .numero para controlar a primeira coluna */
 .linha-preco .numero {
-    flex: 1; /* Ocupa 1 parte do espaço */
+    flex: 1;
+    color: var(--brown);
+    font-weight: 700;
 }
 
 .linha-preco .tamanho {
-    flex: 2; /* Ocupa 2 partes do espaço (o dobro da primeira) */
-    color: #2a1710;
+    flex: 2;
+    color: var(--text2);
     font-size: 16px;
-    padding-left: 0; 
-    border-left: none;
 }
 
 .linha-preco .valor {
-    flex: 2; /* Ocupa 2 partes do espaço, garantindo alinhamento idêntico ao tamanho */
+    flex: 2;
     font-weight: 700;
-    color: #2f1b15; 
+    color: var(--text);
     font-size: 16px;
-    padding-left: 0; 
-    border-left: none;
-}
-
-html.dark .cardapio-card {background-color: #2a1b1e;border-color: #3d282c;box-shadow: none;}
-html.dark .cardapio-header{background-color: #392327; border-color: #3d282c; }
-html.dark .cardapio-header h3{color: rgb(186, 173, 173);}
-html.dark .cardapio-icone {background-color: #302024; border-color: #3d282c;}
-html.dark .cardapio-lista li {color: #f0e6e2;}
-html.dark .linha-preco {border-bottom-color: #4a3236;}
-html.dark .linha-preco .tamanho {color: #f0e6e2;}
-html.dark .linha-preco .valor {border-left-color: #4a3236; color:#f0e6e2;}
- 
-.hamburger {
-    display: none;
-}
-
-@media (max-width: 768px) {
-
-/* MENU */
-    .Menu {
-         padding: 15px 20px;
-    }
-
-    .cupcake {
-        height: 65px;
-    }
-
-    .nav {
-        display: none;              /* esconde os links; hamburger assume */
-        flex-direction: column;
-        gap: 0;
-    }
-
-    .nav a {
-        width: 100%;
-        padding: 10px 0;
-        border-bottom: 1px solid rgba(0, 0, 0, 0.02);
-        font-size: 18px;
-    }
-
-    .nav a:hover {
-          background-color: rgba(0, 0, 0, 0.05);   /* fundo suave cinza-claro */
-          border-radius: 10px;
-    }
-
-    .pedido {
-        display: none;
-    }
-  
-    .hamburger {
-        display: block;     /* mostra só no mobile */
-        font-size: 28px;
-        cursor: pointer;
-        justify-content: space-between;
-    }
-
-    .Menu.ativo {
-        position: relative; 
-        flex-direction: column;
-        align-items: stretch;
-        background: linear-gradient(135deg, #fdeef5 0%, #fff8fa 100%);
-        border-radius: 24px;
-        padding: 20px 25px 30px;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08); 
-        z-index: 10;
-        transition: all 0.3s ease; 
-    }
-
-    .Menu.ativo .cupcake {
-        height: 65px; 
-    }
-
-    .Menu.ativo .logo {
-        order: 1;
-        margin-bottom: 20px;
-    }
-
-    .Menu.ativo .toggle-tema {
-        position: absolute; /* Substitua fixed por absolute */
-        top: 30px;          /* Alinha horizontalmente com o hamburger */
-        right: 70px;        /* Afasta para não encavalar com o ícone de fechar */
-        z-index: 11;
-        margin: 0;
-    }
-
-    .Menu.ativo .hamburger {
-        position: absolute;
-        top: 24px;
-        right: 25px;
-        z-index: 11;
-    }
-
-    .Menu.ativo .nav {
-        order: 2;
-        display: flex;
-        text-align: center;
-    }
-
-    /* O botão "fazer pedido" vira a faixa grande de baixo, como no print */
-    .Menu.ativo .pedido {
-        display: flex; /* <-- Adicione esta linha para forçar a exibição */
-        margin: 20px 0 0;
-        flex-direction: column;
-        width: 100%;
-        order: 3; /* Mantendo a ordem que arrumamos antes */
-    }
-
-    .Menu.ativo .botao2 {
-        width: 100%;
-        justify-content: center;
-        padding: 18px;
-        font-size: 1.1rem;
-        border-radius: 50px;
-    }
-
-    .Menu.ativo {
-        background-color: #2a1710;
-    }
-
-    html.dark .Menu.ativo {
-    background: rgba(37, 24, 27, 0.95);
-}
-
-    /* BANNER PRINCIPAL */
-    main {
-        padding: 30px 25px 50px;
-        min-height: auto;
-    }
-
-    .conteudo-principal {
-        flex-direction: column;     /* empilha texto e imagem */
-        text-align: center;
-        gap: 30px;
-    }
-
-    .texto-principal,
-    h5, h2, p {
-        text-align: center;
-    }
-
-    p {
-        max-width: 100%;
-        font-size: 16px;
-        line-height: 24px;
-        margin: 0 auto;
-    }
-
-    h2 {
-        font-size: 34px;
-    }
-
-    .botoes {
-        justify-content: center;
-        flex-wrap: wrap;
-    }
-
-    .imagem-principal img {
-        width: 90%;
-    }
-
-    /* CARDS DE VANTAGENS */
-    .cards-container {
-        flex-direction: column;
-        align-items: center;
-    }
-
-    .producao {
-        max-width: 100%;
-        width: 100%;
-    }
-
-    .diferencial {
-        font-size: 32px;
-    }
-
-    /* ENTREGA */
-    .entrega-container {
-        padding: 15px 20px;
-    }
-
-    .entrega-texto {
-        flex-wrap: wrap;
-        justify-content: center;
-        text-align: center;
-    }
-
-    /* GALERIA DE BOLOS */
-    .galeria-bolos {
-        gap: 15px;
-    }
-
-    .imagem-bolo {
-        width: 45vw;
-        max-width: 300px;
-    }
-
-    /* TABELA DE PREÇOS */
-    .tabelas-linha {
-        flex-direction: column;     /* cards um embaixo do outro */
-        width: 100%;
-        gap: 20px;
-    }
-
-    .cardapio-card {
-        width: 100%;
-        max-width: 420px;
-        margin: 0 auto;
-    }
-}
-
-/* ---------- CELULARES PEQUENOS (até 480px) ---------- */
-@media (max-width: 480px) {
-
-    h2 {
-        font-size: 26px;
-    }
-
-    h5 {
-        font-size: 13px;
-    }
-
-    p {
-        font-size: 15px;
-    }
-
-    .botoes {
-        flex-direction: column;
-        width: 100%;
-    }
-
-    .botoes button {
-        width: 100%;
-        justify-content: center;
-    }
-
-    .imagem-principal img {
-        width: 100%;
-    }
-
-    .diferencial {
-        font-size: 26px;
-    }
-
-    .producao {
-        flex-direction: column;
-        text-align: center;
-    }
-
-    .producao .icone {
-        margin: 0 auto 10px;
-    }
-
-    .imagem-bolo {
-        width: 80vw;
-        max-width: 320px;
-    }
-
-    .cardapio-header h3 {
-        font-size: 20px;
-    }
-
-    .cardapio-lista li,
-    .linha-preco .tamanho,
-    .linha-preco .valor {
-        font-size: 14px;
-    }
 }
 
 /* =========================================
-   CAROUSEL DE BANNERS (Início)
-   ========================================= */
-#inicio {
-    width: 100%;
-}
-
-.principal {
-    width: 100%;
-    max-width: 1300px;
-    margin: 0 auto;
-}
-
-.banner-slide {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 50px;
-    min-height: 520px;
-    padding: 40px 90px 70px;
-    border-radius: 30px;
-    background: linear-gradient(135deg, #fff7fa 0%, #ffecf2 55%, #ffdce8 100%);
-    box-shadow: 0 15px 35px rgba(98, 41, 45, 0.15);
-}
-
-.banner-slide .imagem-principal img {
-    max-height: 420px;
-    width: auto;
-    max-width: 100%;
-    object-fit: contain;
-}
-
-.botao-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background-color: #a73c45;
-    color: white;
-    padding: 15px 30px;
-    border-radius: 25px;
-    font-size: 1.1rem;
-    text-decoration: none;
-}
-
-.botao-link:hover {
-    background-color: #d28a9a;
-    color: white;
-}
-
-/* setas e bolinhas visíveis sobre o fundo rosado */
-.principal .carousel-control-prev-icon,
-.principal .carousel-control-next-icon {
-    filter: invert(1) grayscale(1);
-}
-
-.principal .carousel-indicators [data-bs-target] {
-    background-color: #843518;
-}
-
-html.dark .banner-slide {
-    background: linear-gradient(135deg, #291d20 0%, #2a1b1e 55%, #43373a 100%);
-    box-shadow: none;
-}
-
-html.dark .principal .carousel-control-prev-icon,
-html.dark .principal .carousel-control-next-icon {
-    filter: none;
-}
-
-html.dark .principal .carousel-indicators [data-bs-target] {
-    background-color: #e6dcd8;
-}
-
-html.dark .banner-slide .texto-principal p {
-    color: rgb(186, 173, 173);
-}
-
-@media (max-width: 768px) {
-    .banner-slide {
-        flex-direction: column;
-        gap: 25px;
-        min-height: auto;
-        padding: 30px 25px 60px;
-        text-align: center;
-    }
-
-    .banner-slide .imagem-principal img {
-        max-height: 260px;
-    }
-}
-
-
-/* Banner ocupando toda a área do main (sem moldura) */
-main.main-inicio {
-    padding: 0;
-    min-height: 0;
-    display: block;
-}
-
-.main-inicio .principal {
-    max-width: none;
-    margin: 0;
-}
-
-.main-inicio .banner-slide {
-    min-height: 90vh;
-    border-radius: 0;
-    box-shadow: none;
-    padding: 40px 110px 70px;
-}
-
-.main-inicio .carousel-control-prev,
-.main-inicio .carousel-control-next {
-    width: 80px;
-}
-
-@media (max-width: 768px) {
-    .main-inicio .banner-slide {
-        min-height: 80vh;
-        padding: 30px 45px 60px;
-    }
-
-    .main-inicio .carousel-control-prev,
-    .main-inicio .carousel-control-next {
-        width: 40px;
-    }
-}
-
-
-/* Banners em imagem, com botões dentro */
-.main-inicio .banner-slide.banner-imagem {
-    position: relative;
-    display: block;
-    min-height: 0;
-    padding: 0;
-    background: none;
-}
-
-.banner-imagem > img {
-    display: block;
-    width: 100%;
-    height: auto;
-}
-
-.banner-imagem .botoes {
-    position: absolute;
-    left: 50%;
-    bottom: 60px;
-    transform: translateX(-50%);
-    margin: 0;
-    width: auto;
-    flex-direction: row;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 15px;
-}
-
-/* setas e bolinhas claras para ler sobre as imagens */
-.main-inicio .principal .carousel-control-prev-icon,
-.main-inicio .principal .carousel-control-next-icon,
-html.dark .main-inicio .principal .carousel-control-prev-icon,
-html.dark .main-inicio .principal .carousel-control-next-icon {
-    filter: drop-shadow(0 0 4px rgba(0, 0, 0, 0.7));
-}
-
-.main-inicio .principal .carousel-indicators [data-bs-target],
-html.dark .main-inicio .principal .carousel-indicators [data-bs-target] {
-    background-color: #fff;
-    box-shadow: 0 0 4px rgba(0, 0, 0, 0.5);
-}
-
-@media (max-width: 768px) {
-    .main-inicio .banner-slide.banner-imagem {
-        padding: 0;
-        min-height: 0;
-    }
-
-    .banner-imagem .botoes {
-        bottom: 34px;
-        gap: 8px;
-    }
-
-    .banner-imagem .botao-link {
-        padding: 9px 18px;
-        font-size: 0.85rem;
-    }
-}
-
-
-/* Banners um pouco menores, centralizados */
-main.main-inicio {
-    padding: 25px 0;
-}
-
-.main-inicio .banner-slide.banner-imagem {
-    width: fit-content;
-    max-width: 100%;
-    margin: 0 auto;
-    border-radius: 30px;
-    overflow: hidden;
-}
-
-.banner-imagem > img {
-    width: auto;
-    max-width: 100%;
-    height: auto;
-    max-height: 72vh;
-}
-
-
-/* Largura total de novo, só um pouco mais baixo */
-main.main-inicio {
-    padding: 0;
-}
-
-.main-inicio .banner-slide.banner-imagem {
-    width: 100%;
-    max-width: none;
-    margin: 0;
-    border-radius: 0;
-}
-
-.banner-imagem > img {
-    width: 100%;
-    max-width: none;
-    height: auto;
-    max-height: 80vh;
-    object-fit: cover;
-    object-position: center;
-}
-
-
-/* Altura fixa para o banner caber na tela (botões sempre visíveis) */
-.main-inicio .banner-imagem > img {
-    width: 100%;
-    height: 78vh;
-    min-height: 420px;
-    max-height: none;
-    object-fit: cover;
-    object-position: center;
-}
-
-@media (max-width: 768px) {
-    /* no celular mostra a imagem inteira, sem cortar o texto da arte */
-    .main-inicio .banner-imagem > img {
-        height: auto;
-        min-height: 0;
-    }
-}
-
-
-/* Legendas dentro das imagens dos banners */
-.banner-legenda {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    width: min(44%, 600px);
-    z-index: 2;
-    text-align: left;
-}
-
-.legenda-esquerda {
-    left: 9%;
-}
-
-.legenda-direita {
-    right: 9%;
-}
-
-.banner-legenda h5 {
-    font-size: clamp(0.9rem, 1.2vw, 1.2rem);
-    margin-bottom: 10px;
-}
-
-.banner-legenda h2,
-html.dark .banner-legenda h2 {
-    font-size: clamp(26px, 3.4vw, 54px);
-    color: #2f1b15;
-    margin-bottom: 15px;
-}
-
-.banner-legenda h2 span,
-html.dark .banner-legenda h2 span {
-    color: #a73c45;
-}
-
-.banner-legenda p,
-html.dark .banner-legenda p {
-    font-size: clamp(14px, 1.35vw, 22px);
-    line-height: 1.5;
-    color: #1A1A1A;
-    max-width: 100%;
-}
-
-/* botões agora ficam junto do texto da legenda */
-.banner-legenda .botoes {
-    position: static;
-    transform: none;
-    justify-content: flex-start;
-    margin-top: 20px;
-}
-
-@media (max-width: 768px) {
-    /* no celular a legenda vai logo abaixo da imagem, para não ficar apertada */
-    .banner-legenda,
-    .legenda-esquerda,
-    .legenda-direita {
-        position: static;
-        transform: none;
-        width: auto;
-        padding: 20px 45px 55px;
-        text-align: center;
-        background: #fdf4f8;
-    }
-
-    html.dark .banner-legenda {
-        background: #2a1b1e;
-    }
-
-    html.dark .banner-legenda h2 {
-        color: #f0e6e2;
-    }
-
-    html.dark .banner-legenda p {
-        color: rgb(186, 173, 173);
-    }
-
-    .banner-legenda .botoes {
-        justify-content: center;
-    }
-}
-
-
-/* Indicadores: traços pretos, sem sombra/borda; o ativo vai para cinza quase preto */
-.main-inicio .principal .carousel-indicators [data-bs-target],
-html.dark .main-inicio .principal .carousel-indicators [data-bs-target] {
-    background-color: #000;
-    box-shadow: none;
-    opacity: 1;
-    transition: background-color 0.6s ease;
-}
-
-.main-inicio .principal .carousel-indicators [data-bs-target].active,
-html.dark .main-inicio .principal .carousel-indicators [data-bs-target].active {
-    background-color: #4a4a4a;
-}
-
-
-/* Setas marrons */
-.main-inicio .principal .carousel-control-prev-icon,
-html.dark .main-inicio .principal .carousel-control-prev-icon {
-    background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%234a2a1f'><path d='M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0z'/></svg>");
-    filter: none;
-}
-
-.main-inicio .principal .carousel-control-next-icon,
-html.dark .main-inicio .principal .carousel-control-next-icon {
-    background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%234a2a1f'><path d='M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708z'/></svg>");
-    filter: none;
-}
-
-/* Indicadores marrons: o do banner atual fica bem mais escuro */
-.main-inicio .principal .carousel-indicators [data-bs-target],
-html.dark .main-inicio .principal .carousel-indicators [data-bs-target] {
-    background-color: #b98b78;
-}
-
-.main-inicio .principal .carousel-indicators [data-bs-target].active,
-html.dark .main-inicio .principal .carousel-indicators [data-bs-target].active {
-    background-color: #4a2a1f;
-}
-
-
-/* Botão "Fazer pedido" do menu agora é link */
-a.botao2 {
-    text-decoration: none;
-}
-
-/* Rodapé / contato */
-.rodape {
-    background-color: #ffe6ee;
-    border-radius: 30px 30px 0 0;
-    margin-top: 50px;
-    padding: 40px 20px 25px;
-    text-align: center;
-    color: #2f1b15;
-}
-
-.rodape h3 {
-    font-size: 26px;
-    margin-bottom: 8px;
-    color: #2f1b15;
-}
-
-.rodape p {
-    text-align: center;
-    max-width: 480px;
-    margin: 0 auto 18px;
-    font-size: 16px;
-    line-height: 24px;
-}
-
-.rodape small {
-    display: block;
-    margin-top: 22px;
-    color: #6b4a42;
-}
-
-html.dark .rodape {
-    background-color: #2a1b1e;
-    color: #f0e6e2;
-}
-
-html.dark .rodape h3 {
-    color: #f0e6e2;
-}
-
-html.dark .rodape p,
-html.dark .rodape small {
-    color: rgb(186, 173, 173);
-}
-
-/* =========================================
-   CAROUSEL / BANNERS (Hero)
+   CAROUSEL / BANNERS (HERO)
    ========================================= */
 main.main-inicio {
     padding: 0;
@@ -1243,8 +588,8 @@ main.main-inicio {
 
 .hero {
     position: relative;
-    background: #150e0b;
-    color: #fbf3ec;
+    background: var(--cocoa);
+    color: var(--ivory);
     overflow: hidden;
     --gx: max(24px, calc((100% - 1240px) / 2));
 }
@@ -1255,8 +600,8 @@ main.main-inicio {
 }
 
 .hero .carousel-item {
-    min-height: min(84vh, 740px);
-    background: #150e0b var(--bg-img) right center / cover no-repeat;
+    height: clamp(560px, 84vh, 740px);
+    background: var(--cocoa) var(--bg-img) right center / cover no-repeat;
     position: relative;
 }
 
@@ -1284,18 +629,13 @@ main.main-inicio {
     z-index: 2;
     display: flex;
     align-items: center;
-    min-height: min(84vh, 740px);
-    padding: 90px 0 130px;
+    height: clamp(560px, 84vh, 740px);
+    padding: 60px 0 110px;
 }
 
 .hero .banner-legenda {
-    position: static;
-    transform: none;
-    width: auto;
     max-width: 600px;
     text-align: left;
-    background: none;
-    padding: 0;
 }
 
 .hero .banner-legenda h5 {
@@ -1306,9 +646,8 @@ main.main-inicio {
     font-weight: 600;
     letter-spacing: 0.3em;
     text-transform: uppercase;
-    color: #e8a982;
+    color: var(--gold);
     margin-bottom: 20px;
-    text-align: left;
 }
 
 .hero .banner-legenda h5::before {
@@ -1318,39 +657,31 @@ main.main-inicio {
     background: currentColor;
 }
 
-.hero .banner-legenda h2,
-html.dark .hero .banner-legenda h2 {
-    color: #fbf3ec;
+.hero .banner-legenda h2 {
+    color: var(--ivory);
     font-size: clamp(32px, 4vw, 56px);
     line-height: 1.1;
     margin-bottom: 20px;
-    text-align: left;
 }
 
-.hero .banner-legenda h2 span,
-html.dark .hero .banner-legenda h2 span {
-    color: #e8a982;
+.hero .banner-legenda h2 span {
+    color: var(--gold);
 }
 
-.hero .banner-legenda p,
-html.dark .hero .banner-legenda p {
+.hero .banner-legenda p {
     max-width: 460px;
     font-size: 17px;
     line-height: 1.6;
     color: rgba(251, 243, 236, 0.82);
     margin: 0 0 32px 0;
-    text-align: left;
 }
 
 .hero .botoes {
-    position: static;
-    transform: none;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: flex-start;
     gap: 24px;
-    margin-top: 0;
 }
 
 .hero .botao-texto {
@@ -1358,15 +689,15 @@ html.dark .hero .banner-legenda p {
     font-weight: 600;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: #fbf3ec;
+    color: var(--ivory);
     text-decoration: none;
-    border-bottom: 1px solid #e8a982;
+    border-bottom: 1px solid var(--gold);
     padding-bottom: 6px;
     transition: color 0.3s;
 }
 
 .hero .botao-texto:hover {
-    color: #e8a982;
+    color: var(--gold);
 }
 
 .hero .carousel-control-prev,
@@ -1380,6 +711,7 @@ html.dark .hero .banner-legenda p {
     border-radius: 50%;
     background: rgba(14, 8, 7, 0.35);
     transition: 0.3s;
+    z-index: 10;
 }
 
 .hero .carousel-control-prev {
@@ -1393,14 +725,7 @@ html.dark .hero .banner-legenda p {
 
 .hero .carousel-control-prev:hover,
 .hero .carousel-control-next:hover {
-    background: #e8a982;
-}
-
-.hero .carousel-control-prev-icon,
-.hero .carousel-control-next-icon {
-    width: 14px;
-    height: 14px;
-    filter: none;
+    background: var(--gold);
 }
 
 .hero .carousel-control-prev:hover .carousel-control-prev-icon,
@@ -1414,6 +739,7 @@ html.dark .hero .banner-legenda p {
     left: calc(var(--gx) + 124px);
     right: auto;
     bottom: 60px;
+    z-index: 10;
 }
 
 .hero .carousel-indicators [data-bs-target] {
@@ -1426,11 +752,100 @@ html.dark .hero .banner-legenda p {
 }
 
 .hero .carousel-indicators .active {
-    background: #e8a982;
+    background: var(--gold);
 }
 
+/* =========================================
+   RODAPÉ
+   ========================================= */
+.rodape {
+    background-color: var(--cocoa);
+    color: rgba(251, 243, 236, 0.78);
+    margin-top: 60px;
+    padding: 56px 20px 30px;
+    text-align: center;
+}
+
+.rodape h3 {
+    font-size: 28px;
+    margin-bottom: 10px;
+    color: var(--ivory);
+}
+
+.rodape p {
+    text-align: center;
+    max-width: 480px;
+    margin: 0 auto 22px;
+    font-size: 16px;
+    line-height: 24px;
+    color: rgba(251, 243, 236, 0.75);
+}
+
+.rodape small {
+    display: block;
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(251, 243, 236, 0.12);
+    color: rgba(251, 243, 236, 0.55);
+}
+
+/* =========================================
+   RESPONSIVO
+   ========================================= */
 @media (max-width: 980px) {
+    .Menu {
+        min-height: 78px;
+    }
+
+    .cupcake {
+        height: 62px;
+    }
+
+    .hamburger {
+        display: block;
+    }
+
+    .pedido .botao2 {
+        display: none;
+    }
+
+    .nav {
+        display: none;
+        order: 3;
+        flex-basis: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding-bottom: 20px;
+    }
+
+    .Menu.ativo .nav {
+        display: flex;
+    }
+
+    .nav a:not(.botao2) {
+        padding: 14px 0;
+        border-bottom: 1px solid var(--line);
+        font-size: 17px;
+    }
+
+    .nav a:not(.botao2)::after {
+        display: none;
+    }
+
+    .nav a.atual {
+        color: var(--brown);
+        font-weight: 700;
+    }
+
+    .nav-cta {
+        display: inline-flex;
+        margin-top: 18px;
+        width: 100%;
+    }
+
     .hero .carousel-item {
+        height: auto;
         background-size: 190% auto;
         background-position: 78% calc(100% - 64px);
     }
@@ -1440,8 +855,8 @@ html.dark .hero .banner-legenda p {
     }
 
     .hero .banner-in {
+        height: auto;
         align-items: flex-start;
-        min-height: 0;
         padding: 56px 0 380px;
     }
 
@@ -1456,26 +871,52 @@ html.dark .hero .banner-legenda p {
     }
 }
 
-.hero .carousel-control-prev,
-.hero .carousel-control-next,
-.hero .carousel-indicators {
-    z-index: 10;
+@media (max-width: 768px) {
+    .cards-container,
+    .tabelas-linha {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .producao,
+    .cardapio-card {
+        width: 100%;
+        max-width: 420px;
+    }
+
+    .diferencial {
+        font-size: 32px;
+    }
+
+    .entrega-texto {
+        flex-wrap: wrap;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .imagem-bolo {
+        width: 45vw;
+        max-width: 300px;
+    }
 }
 
-/* Deixa todos os banners com exatamente a mesma altura */
-.hero .carousel-item,
-.hero .banner-in {
-    height: clamp(560px, 84vh, 740px);
-    min-height: 0;
-}
+@media (max-width: 480px) {
+    .pedido {
+        gap: 10px;
+    }
 
-.hero .banner-in {
-    padding: 60px 0 110px;
-}
+    .producao {
+        flex-direction: column;
+        text-align: center;
+    }
 
-@media (max-width: 980px) {
-    .hero .carousel-item,
-    .hero .banner-in {
-        height: auto;
+    .producao h3,
+    .producao p {
+        text-align: center;
+    }
+
+    .imagem-bolo {
+        width: 80vw;
+        max-width: 320px;
     }
 }
